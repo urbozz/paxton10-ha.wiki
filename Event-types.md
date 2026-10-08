@@ -1,0 +1,52 @@
+# Event types
+
+Every entry in the Paxton10 event log has a numeric type, which Paxton calls `EventTypeId`. The integration translates the numbers it knows into names. It fires any other number as `other`, with the number in `event_type_id`.
+
+For what each type means, see [Event types in the README](https://github.com/urbozz/paxton10-ha#event-types). This page tracks where each number came from, and which ones still need confirming on a live site.
+
+## Status
+
+| `event_type_id` | `event_type` | Source | Seen live |
+|---|---|---|---|
+| 1 | `unknown_credential` | Web app code | Yes, on 4.11 |
+| 2 | `lost_credential` | Web app code | No |
+| 3 | `access_not_made` | Web app code | No |
+| 4 | `no_permission` | Web app code | No |
+| 5 | `access_permitted` | Web app code | Yes, on 4.11 |
+| 6 | `exit_request` | Live event log | Yes, on 4.11 |
+| 7 | `opened_by_software` | Web app code | Yes, on 4.11 |
+| 8 | `unlocked` | Web app code | No |
+| 9 | `relocked` | Web app code | No |
+| 10 | `left_open` | Web app code | No |
+| 11 | `closed` | Web app code | No |
+| 16 | `forced` | Web app code | No |
+| 17 | `toggled_open` | Web app code | No |
+| 18 | `toggled_closed` | Web app code | No |
+| 140 | `intercom_unlocked` | Live event log | Yes, on 4.11 |
+| 141 | `intercom_not_unlocked` | Live event log | Yes, on 4.11 |
+| 142 | `call_not_answered` | Live event log | Yes, on 4.11 |
+| 145 | `call_made` | Live event log | Yes, on 4.11 |
+
+"Web app code" means the number comes from the Paxton10 4.11 web app's own list of event types. "Live event log" means the number was matched to an entry in a site's Paxton event log. The intercom types aren't in the web app's list, so live data is their only source.
+
+## Not yet numbered
+
+| Paxton's name | Notes |
+|---|---|
+| Operator logged on, Operator logged off | Web app sign-ins. Not about a door, so they have no door entity. |
+
+## Hardware events
+
+Some types are about controllers and panels rather than door access. They arrive as `other`, and the integration reads the controller list straight away when one arrives, so status, battery, and power supply update early. The numbers come from the web app's list: 12 to 15, 19 to 22, 50 to 52, and 300 to 306.
+
+Only type 12 has been seen live, on 4.11. Paxton logs it for each door when a controller restarts or is reinstated. If you see another of these numbers live, report it as below.
+
+## Help identify a number
+
+If an event arrives as `other`:
+
+1. Note its `event_type_id` and `time`. To find them, go to **Developer tools > States**, and look at the door's `event.` entity. Alternatively, find the line in **Logbook**: it reads "logged Paxton event type *N*".
+2. In the Paxton10 web app, open the event log, and find the entry at that time on the same door.
+3. Open an [issue](https://github.com/urbozz/paxton10-ha/issues) with the number, Paxton's event name, and your Paxton10 version. Leave out user names.
+
+The same steps confirm a "No" in the table: if you see one of those types live, report it, so the page can be updated.

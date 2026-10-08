@@ -1,0 +1,67 @@
+# FAQ
+
+## Why does each door event appear twice in the logbook?
+
+Each Paxton event produces two separate things in Home Assistant, and the logbook records both:
+
+- The door's event entity changes state. Home Assistant logs every event entity's state change, from any integration. That line reads "detected an event", and it can't include the user.
+- The integration fires `paxton10_event` on the event bus. The integration describes it as, for example, "Front Door logged access permitted by *user*".
+
+The integration can't merge or hide either line. To see only the integration's line, exclude the event entities from the logbook in `configuration.yaml`:
+
+```yaml
+logbook:
+  exclude:
+    entities:
+      - event.front_door
+      - event.car_park_gate
+```
+
+List your own door event entities. Avoid `entity_globs: [event.*]` unless you want to hide every event entity, from every integration.
+
+## How do I see who opened a door?
+
+Turn on **Include user names in events** in the integration's options. Then:
+
+- **Logbook**, and each door's **Activity** on its device page, show lines like "Main Entrance Door logged access permitted by *user*".
+- For the latest event only, open the door's event entity and expand **Attributes**. `user_name` is the latest user.
+
+For intercom events, `user_name` is the user who was called, for example "Front Door logged call made to Alex Smith".
+
+With the option on, access events also carry `credential`: the type of credential used, such as `keyfob`, when Paxton's name for it is plainly a type. To get the name the credential was given in Paxton, turn on **Include credential names in events** as well.
+
+The recorder keeps user names in history, which is 10 days by default, and anyone with dashboard access can see them. Turn the option off if that's a concern.
+
+## Can I tell whether someone came in or went out?
+
+Yes, for `access_permitted` events. The `reader` attribute says `entry` or `exit`, depending on which reader the credential was used on. It's on the door's event entity and in `paxton10_event`. If Paxton's event doesn't say which reader, `reader` is empty. Exit button presses arrive separately, as `exit_request`.
+
+## Why does the HACS update card show "icon not available"?
+
+HACS 2.0.5 takes every update icon from Home Assistant's online brand server, and Paxton10 isn't listed there. Since Home Assistant 2026.3, integrations ship their own icon instead, and Paxton10 does, so the icon shows correctly in **Settings > Devices & services**. Only the HACS update card shows the placeholder.
+
+## A new release doesn't appear in HACS
+
+HACS caches release lists. To refresh it, go to **HACS > Paxton10 > ⋮ > Update information**.
+
+## Door events stopped, but everything else works
+
+The Paxton account probably lacks the **Reports** permission, which Paxton needs before it shows the event log. Home Assistant logs one warning saying the account can't read the event log, and diagnostics show `event_log_forbidden: true`. Grant the permission in Paxton10, then reload the integration.
+
+## How quickly does a controller problem show?
+
+- A restart or reinstate shows within about a second: Paxton logs a hardware event, and the integration reads the controller list straight away.
+- A controller going offline shows within about 30 seconds, through the summary's offline device count.
+- A change that logs no event and moves no count, such as a firmware version, can take up to the **Full device refresh** interval (10 minutes by default).
+
+## Are events missed while Home Assistant restarts?
+
+Yes. On start-up, the integration skips events that happened before it was running. It doesn't replay them. Events that happen while Home Assistant is stopped or restarting never reach Home Assistant, but they stay in Paxton's own event log.
+
+## What does an `other` event mean?
+
+Paxton sent an event type the integration doesn't know yet. See [[Event types]] for the known numbers, and for how to help identify a new one.
+
+## Can I open doors from Home Assistant?
+
+Yes, if you turn on **Allow door control**, either in setup or in the integration's options. Each door then gets an **Open** button. Paxton logs each press as opened by software. It's off by default, and the client blocks every other write to the server.
