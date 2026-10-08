@@ -32,7 +32,7 @@ The recorder keeps user names in history, which is 10 days by default, and anyon
 
 ## Can I see which credential was used?
 
-Turn on **Include credential names in events**. Access events then carry `credential_name`: the name the credential was given in Paxton, exactly as it was entered. It's on the door's event entity and in `paxton10_event`. The credential's number is never passed on.
+Turn on **Include credential names in events**. Access events then carry `credential_name`: the name the credential was given in Paxton, exactly as it was entered. It's on the door's event entity and in `paxton10_event`, and from version 0.7.5 it's also in the **Logbook** line, for example "Front Door logged access permitted by *user* (credential: Keyfob 12)". The credential's number is never passed on.
 
 The integration doesn't report a credential type. Paxton's events don't include one, and the name is free text: Paxton fills it in with the type, such as "Keyfob", but anyone can change it, so a name isn't a reliable type. Versions 0.6.2 to 0.7.2 guessed a `credential` type from the name. 0.7.3 removed it.
 
