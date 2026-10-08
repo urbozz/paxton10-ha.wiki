@@ -56,7 +56,7 @@ The Paxton account probably lacks the **Reports** permission, which Paxton needs
 
 - A restart or reinstate shows within about a second: Paxton logs a hardware event, and the integration reads the controller list straight away.
 - A controller going offline shows within about 30 seconds, through the summary's offline device count.
-- A change that logs no event and moves no count, such as a firmware version, can take up to the **Full device refresh** interval (10 minutes by default).
+- A change that logs no event and moves no count, such as a firmware version, can take up to the **Full device refresh** interval: 10 minutes by default, and from version 0.7.6 at least 30 minutes on the Remote connection.
 
 ## Are events missed while Home Assistant restarts?
 

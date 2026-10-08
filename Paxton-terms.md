@@ -17,6 +17,6 @@ Paxton10 uses its own names for things. This page explains the ones the integrat
 | Door contact | A sensor that tells the controller whether the door is physically open. Needed for forced and left open alarms. | Needed for the **Forced or left open** sensor and the `forced` and `left_open` events. |
 | Building permissions | Which doors a user can open, with a credential or from the software. | The Home Assistant account needs building permission to each door its **Open** buttons release. |
 | Software permissions | What a user can see and change in the Paxton10 software, set per group as Full, Read, or Events. The **Reports** permission covers the event log. | See [Paxton account permissions in the README](https://github.com/urbozz/paxton10-ha#paxton-account-permissions). |
-| Remote access | Paxton's relay, which lets the software reach the server over the internet. | The **Remote** connection. |
+| Remote access | Paxton's relay, which lets the software reach the server over the internet. | The **Remote** connection. Use it when Home Assistant can't reach the server directly, or as the fallback route: every request goes through Paxton's relay. |
 
 Sources: Paxton's application notes AN0004 (operating modes), APN-0009 (time profiles), APN-0021 (triggers and actions), APN-0032 (intruder alarm), APN-0033 (fire alarm), APN-0063 (lockdown), and APN-0007 and APN-0017 (permissions), on [paxton-access.com](https://www.paxton-access.com).
