@@ -28,9 +28,13 @@ Turn on **Include user names in events** in the integration's options. Then:
 
 For intercom events, `user_name` is the user who was called, for example "Front Door logged call made to Alex Smith".
 
-With the option on, access events also carry `credential`: the type of credential used, such as `keyfob`, when Paxton's name for it is plainly a type. To get the name the credential was given in Paxton, turn on **Include credential names in events** as well.
-
 The recorder keeps user names in history, which is 10 days by default, and anyone with dashboard access can see them. Turn the option off if that's a concern.
+
+## Can I see which credential was used?
+
+Turn on **Include credential names in events**. Access events then carry `credential_name`: the name the credential was given in Paxton, exactly as it was entered. It's on the door's event entity and in `paxton10_event`. The credential's number is never passed on.
+
+The integration doesn't report a credential type. Paxton's events don't include one, and the name is free text: Paxton fills it in with the type, such as "Keyfob", but anyone can change it, so a name isn't a reliable type. Versions 0.6.2 to 0.7.2 guessed a `credential` type from the name. 0.7.3 removed it.
 
 ## Can I tell whether someone came in or went out?
 
