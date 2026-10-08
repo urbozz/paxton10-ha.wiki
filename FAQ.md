@@ -68,4 +68,16 @@ Paxton sent an event type the integration doesn't know yet. See [[Event types]] 
 
 ## Can I open doors from Home Assistant?
 
-Yes, if you turn on **Allow door control**, either in setup or in the integration's options. Each door then gets an **Open** button. Paxton logs each press as opened by software. It's off by default, and the client blocks every other write to the server.
+Yes, if you turn on **Allow door control**, either in setup or in the integration's options. Each door then gets an **Open** button. It releases the door for its door open time, the same as opening it from the Paxton10 software, and Paxton logs it as opened by software. It's off by default, and the client blocks every other write to the server.
+
+The Paxton account needs building permission to each door it opens. See [Paxton account permissions in the README](https://github.com/urbozz/paxton10-ha#paxton-account-permissions).
+
+## Why is there an Open button, not a lock?
+
+Home Assistant's lock entity expects commands to unlock a door and keep it unlocked, and to lock it. Paxton10 has neither from software. Its software open is a timed release, and a door stays unlocked only through Paxton10's own configuration: toggle operating mode, a time profile, triggers and actions, or a fire alarm. So the integration has an **Open** button for the release, and a **Lock** sensor that shows the door's real state, whatever unlocked it. See [[Paxton terms]].
+
+## Open fails: the door didn't unlock within 5 seconds
+
+Paxton10 accepts a request to open a door even when it won't carry it out. It doesn't open a door from software while an intruder alarm covering it is armed, or while the door is in lockdown, unless the account is exempt from the lockdown. The integration waits up to 5 seconds for the door to unlock, as the Paxton10 web app does, and fails the press if it doesn't.
+
+Check the intruder alarm, whether a lockdown is active, and whether the door is online in Paxton10. Also check that the account has building permission to the door.

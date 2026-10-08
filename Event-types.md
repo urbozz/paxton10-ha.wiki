@@ -34,6 +34,7 @@ For what each type means, see [Event types in the README](https://github.com/urb
 | Paxton's name | Notes |
 |---|---|
 | Operator logged on, Operator logged off | Web app sign-ins. Not about a door, so they have no door entity. |
+| Lockdown activated or deactivated, a door entering or leaving lockdown, an exempt user granted or a non-exempt user denied | Paxton logs these during a lockdown. Not mapped: they arrive as `other`. |
 
 ## Hardware events
 
