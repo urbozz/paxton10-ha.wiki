@@ -64,7 +64,7 @@ No. From version 0.7.7 the intervals are fixed, because Home Assistant doesn't l
 
 ## Why is Active users out of date?
 
-**Active users** is Paxton's own count, and Paxton doesn't keep it current. It resets it at midnight UTC, then recalculates it only now and then, for example when someone opens it in the Paxton10 web app. It doesn't go up each time someone uses a credential, and reading it more often doesn't help. Use door events, not this count, for anything that needs to be timely.
+**Active users** is Paxton's own count, and Paxton only recalculates it when a live feed connection starts, as when the Paxton10 web app opens. It resets at midnight UTC, and doesn't go up each time someone uses a credential. From version 0.7.8, the integration reconnects its live feed every 15 minutes on Direct, and every hour on Remote, so the count is at most that far behind. Before 0.7.8 it could be hours out of date. Use door events, not this count, for anything that needs to be timely.
 
 ## Are events missed while Home Assistant restarts?
 
