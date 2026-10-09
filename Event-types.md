@@ -26,6 +26,9 @@ For what each type means, see [Event types in the README](https://github.com/urb
 | 141 | `intercom_not_unlocked` | Live event log | Yes, on 4.11 |
 | 142 | `call_not_answered` | Live event log | Yes, on 4.11 |
 | 145 | `call_made` | Live event log | Yes, on 4.11 |
+| 700 | `operator_logged_on` | Web app code | Yes, on 4.11 |
+| 701 | `operator_logged_off` | Web app code | No ("Operator logged off" is in a 4.11 event log export, but its number hasn't been seen) |
+| 708 | `operator_logged_on_remotely` | Web app code | No |
 
 "Web app code" means the number comes from the Paxton10 4.11 web app's own list of event types. "Live event log" means the number was matched to an entry in a site's Paxton event log. The intercom types aren't in the web app's list, so live data is their only source.
 
@@ -33,8 +36,11 @@ For what each type means, see [Event types in the README](https://github.com/urb
 
 | Paxton's name | Notes |
 |---|---|
-| Operator logged on, Operator logged off | Web app sign-ins. Not about a door, so they have no door entity. |
 | Lockdown activated or deactivated, a door entering or leaving lockdown, an exempt user granted or a non-exempt user denied | Paxton logs these during a lockdown. Not mapped: they arrive as `other`. |
+
+## Sign-in events
+
+Types 700, 701, and 708 are sign-ins to and sign-outs from the Paxton10 software, mapped from version 0.7.9. They aren't about a door, so they fire `paxton10_event` with no door entity, and appear in **Logbook** as, for example, "Paxton10 logged a sign-in by Alex Smith". The integration's own sign-ins appear too: when it starts, and when its sign-in token is renewed, about every 12 hours.
 
 ## Hardware events
 
