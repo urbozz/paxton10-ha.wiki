@@ -55,7 +55,7 @@ The Paxton account probably lacks the **Reports** permission, which Paxton needs
 ## How quickly does a controller problem show?
 
 - A restart or reinstate shows within about a second: Paxton logs a hardware event, and the integration reads the controller list straight away.
-- A controller going offline shows within about 30 seconds, once Paxton's offline device count changes.
+- A controller going offline should log a hardware event too, but that hasn't been seen on a live site yet. Failing that, it shows once Paxton's offline device count changes, or at the next controller read, within 10 minutes (30 on Remote).
 - A change that logs no event and moves no count, such as a firmware version, can take up to 10 minutes, or 30 minutes on the Remote connection.
 
 ## Can I change how often it reads from Paxton?
