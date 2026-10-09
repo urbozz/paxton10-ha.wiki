@@ -6,7 +6,7 @@ This wiki holds reference material that changes between releases. For installati
 
 - [[Event types]]: what each Paxton event number means, which ones are confirmed, and how to help identify the rest.
 - [[Tested hardware]]: the Paxton10 versions, hardware, and Home Assistant versions the integration has run on.
-- [[Paxton terms]]: the Paxton10 names the documentation uses, such as access point, door open time, and lockdown, and what each means in Home Assistant.
+- [[Glossary]]: the Paxton10 names the documentation uses, such as access point, door open time, and lockdown, and what each means in Home Assistant.
 - [[FAQ]]: answers to questions the README doesn't cover, such as duplicate logbook lines and the HACS icon.
 
 ## Report a problem

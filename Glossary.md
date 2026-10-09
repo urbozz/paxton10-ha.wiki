@@ -1,4 +1,4 @@
-# Paxton terms
+# Glossary
 
 Paxton10 uses its own names for things. This page explains the ones the integration's documentation uses, and what each means in Home Assistant.
 

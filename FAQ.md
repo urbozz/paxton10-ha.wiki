@@ -74,7 +74,7 @@ The Paxton account needs building permission to each door it opens. See [Paxton 
 
 ## Why is there an Open button, not a lock?
 
-Home Assistant's lock entity expects commands to unlock a door and keep it unlocked, and to lock it. Paxton10 has neither from software. Its software open is a timed release, and a door stays unlocked only through Paxton10's own configuration: toggle operating mode, a time profile, triggers and actions, or a fire alarm. So the integration has an **Open** button for the release, and a **Lock** sensor that shows the door's real state, whatever unlocked it. See [[Paxton terms]].
+Home Assistant's lock entity expects commands to unlock a door and keep it unlocked, and to lock it. Paxton10 has neither from software. Its software open is a timed release, and a door stays unlocked only through Paxton10's own configuration: toggle operating mode, a time profile, triggers and actions, or a fire alarm. So the integration has an **Open** button for the release, and a **Lock** sensor that shows the door's real state, whatever unlocked it. See the [[Glossary]].
 
 ## Open fails: the door didn't unlock within 5 seconds
 
