@@ -55,8 +55,16 @@ The Paxton account probably lacks the **Reports** permission, which Paxton needs
 ## How quickly does a controller problem show?
 
 - A restart or reinstate shows within about a second: Paxton logs a hardware event, and the integration reads the controller list straight away.
-- A controller going offline shows within about 30 seconds, through the summary's offline device count.
-- A change that logs no event and moves no count, such as a firmware version, can take up to the **Full device refresh** interval: 10 minutes by default, and from version 0.7.6 at least 30 minutes on the Remote connection.
+- A controller going offline shows within about 30 seconds, once Paxton's offline device count changes.
+- A change that logs no event and moves no count, such as a firmware version, can take up to 10 minutes, or 30 minutes on the Remote connection.
+
+## Can I change how often it reads from Paxton?
+
+No. From version 0.7.7 the intervals are fixed, because Home Assistant doesn't let integrations offer polling intervals as options. Events and door states arrive live anyway. The fixed reads are the summary and door states every 30 seconds, the controller list every 10 minutes (30 on Remote), and the event log every 10 seconds while the live feed is down. Updating removes the old interval options from the integration by itself.
+
+## Why is Active users out of date?
+
+**Active users** is Paxton's own count, and Paxton doesn't keep it current. It resets it at midnight UTC, then recalculates it only now and then, for example when someone opens it in the Paxton10 web app. It doesn't go up each time someone uses a credential, and reading it more often doesn't help. Use door events, not this count, for anything that needs to be timely.
 
 ## Are events missed while Home Assistant restarts?
 

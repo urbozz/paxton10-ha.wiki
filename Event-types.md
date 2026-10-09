@@ -13,7 +13,7 @@ For what each type means, see [Event types in the README](https://github.com/urb
 | 3 | `access_not_made` | Web app code | No |
 | 4 | `no_permission` | Web app code | No |
 | 5 | `access_permitted` | Web app code | Yes, on 4.11 |
-| 6 | `exit_request` | Live event log | Yes, on 4.11 |
+| 6 | `exit_request` | Web app code | Yes, on 4.11 |
 | 7 | `opened_by_software` | Web app code | Yes, on 4.11 |
 | 8 | `unlocked` | Web app code | No |
 | 9 | `relocked` | Web app code | No |
