@@ -38,9 +38,11 @@ For what each type means, see [Event types in the README](https://github.com/urb
 |---|---|
 | Lockdown activated or deactivated, a door entering or leaving lockdown, an exempt user granted or a non-exempt user denied | Paxton logs these during a lockdown. Not mapped: they arrive as `other`. |
 
+Types 702 to 707 are numbered in the web app's list, but not mapped: they record configuration changes, such as an item being added, modified, or deleted in the Paxton10 software. They arrive as `other`, with no door entity.
+
 ## Sign-in events
 
-Types 700, 701, and 708 are sign-ins to and sign-outs from the Paxton10 software, mapped from version 0.7.9. They aren't about a door, so they fire `paxton10_event` with no door entity, and appear in **Logbook** as, for example, "Paxton10 logged a sign-in by Alex Smith". The integration's own sign-ins appear too: when it starts, and when its sign-in token is renewed, about every 12 hours.
+Types 700, 701, and 708 are sign-ins to and sign-outs from the Paxton10 software, mapped from version 0.7.9. They aren't about a door, so they fire `paxton10_event` with no door entity, and appear in **Logbook** as, for example, "Paxton10 logged a sign-in by Alex Smith". The integration's own sign-in appears too, each time it renews its sign-in token, about every 12 hours. Its sign-in at start-up doesn't, because it happens before the integration starts listening, and events from before then are never replayed.
 
 ## Hardware events
 

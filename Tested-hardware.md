@@ -17,11 +17,11 @@ Both routes work on a live site: Direct, and Remote through `p10remote.com`. Liv
 
 | Component | Version |
 |---|---|
-| Home Assistant | 2026.10.0, and the 2026.10.0 betas from b2, on Home Assistant OS 18.3 |
+| Home Assistant | 2026.10.0, on Home Assistant OS 18.3 |
 | HACS | 2.0.5 |
 | Python | 3.14 |
 
-The integration needs Home Assistant 2026.10.0b0 or later.
+The integration needs Home Assistant 2026.10.0 or later.
 
 ## Add your setup
 
