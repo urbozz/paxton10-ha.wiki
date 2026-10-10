@@ -74,6 +74,10 @@ Yes. On start-up, the integration skips events that happened before it was runni
 
 Paxton sent an event type the integration doesn't know yet. See [[Event types]] for the known numbers, and for how to help identify a new one.
 
+## Can each user have a Home Assistant that sees only their own activity?
+
+Yes. Give each user a Paxton account whose software permission has Events on a group containing only them, plus Read on Reports and on the doors, and Events on the doors they use. Paxton then shows that account only that person's door events, in the event log and on the live feed. The doors' lock state stays visible, without saying who. See [A login that sees only one person's activity in the README](https://github.com/urbozz/paxton10-ha#a-login-that-sees-only-one-persons-activity).
+
 ## Can I open doors from Home Assistant?
 
 Yes, if you turn on **Allow door control**, either in setup or in the integration's options. Each door then gets an **Open** button. It releases the door for its door open time, the same as opening it from the Paxton10 software, and Paxton logs it as opened by software. It's off by default, and the client blocks every other write to the server.
