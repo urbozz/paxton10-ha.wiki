@@ -27,7 +27,7 @@ For what each type means, see [Event types in the README](https://github.com/urb
 | 142 | `call_not_answered` | Live event log | Yes, on 4.11 |
 | 145 | `call_made` | Live event log | Yes, on 4.11 |
 | 700 | `operator_logged_on` | Web app code | Yes, on 4.11 |
-| 701 | `operator_logged_off` | Web app code | No ("Operator logged off" is in a 4.11 event log export, but its number hasn't been seen) |
+| 701 | `operator_logged_off` | Web app code | Yes, on 4.11 |
 | 708 | `operator_logged_on_remotely` | Web app code | No |
 
 "Web app code" means the number comes from the Paxton10 4.11 web app's own list of event types. "Live event log" means the number was matched to an entry in a site's Paxton event log. The intercom types aren't in the web app's list, so live data is their only source.
