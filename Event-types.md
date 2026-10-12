@@ -46,7 +46,7 @@ Types 700, 701, and 708 are sign-ins to and sign-outs from the Paxton10 software
 
 ## Hardware events
 
-Some types are about controllers and panels rather than door access. They arrive as `other`, and the integration reads the controller list straight away when one arrives, so status, battery, and power supply update early. The numbers come from the web app's list: 12 to 15, 19 to 22, 50 to 52, and 300 to 306.
+Some types are about controllers and panels rather than door access. They arrive as `other`. With **Include controllers and entry panels** on, the integration reads the controller list straight away when one arrives, so status, battery, and power supply update early. The numbers come from the web app's list: 12 to 15, 19 to 22, 50 to 52, and 300 to 306.
 
 Only type 12 has been seen live, on 4.11. Paxton logs it for each door when a controller restarts or is reinstated. If you see another of these numbers live, report it as below.
 

@@ -62,7 +62,7 @@ Only with **Include controllers and entry panels** on, which adds the controller
 
 ## Can I change how often it reads from Paxton?
 
-No. From version 0.7.7 the intervals are fixed, because Home Assistant doesn't let integrations offer polling intervals as options. Events and door states arrive live anyway. The fixed reads are the summary and door states every 30 seconds, the controller list every 10 minutes (30 on Remote), and the event log every 10 seconds while the live feed is down. Updating removes the old interval options from the integration by itself.
+No. From version 0.7.7 the intervals are fixed, because Home Assistant doesn't let integrations offer polling intervals as options. Events and door states arrive live anyway. The fixed reads are the summary and door states every 30 seconds, the controller list every 10 minutes (30 on Remote) if **Include controllers and entry panels** is on, and the event log every 10 seconds while the live feed is down. Updating removes the old interval options from the integration by itself.
 
 ## How much network traffic does it use?
 
