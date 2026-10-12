@@ -54,6 +54,8 @@ The Paxton account probably lacks the **Reports** permission, which Paxton needs
 
 ## How quickly does a controller problem show?
 
+Only with **Include controllers and entry panels** on, which adds the controller and entry panel devices. It's off for new installs from version 0.7.12.
+
 - A restart or reinstate shows within about a second: Paxton logs a hardware event, and the integration reads the controller list straight away.
 - A controller going offline should log a hardware event too, but that hasn't been seen on a live site yet. Failing that, it shows once Paxton's offline device count changes, or at the next controller read, within 10 minutes (30 on Remote).
 - A change that logs no event and moves no count, such as a firmware version, can take up to 10 minutes, or 30 minutes on the Remote connection.
@@ -61,6 +63,10 @@ The Paxton account probably lacks the **Reports** permission, which Paxton needs
 ## Can I change how often it reads from Paxton?
 
 No. From version 0.7.7 the intervals are fixed, because Home Assistant doesn't let integrations offer polling intervals as options. Events and door states arrive live anyway. The fixed reads are the summary and door states every 30 seconds, the controller list every 10 minutes (30 on Remote), and the event log every 10 seconds while the live feed is down. Updating removes the old interval options from the integration by itself.
+
+## How much network traffic does it use?
+
+With **Include controllers and entry panels** on, about 8 MB a day for each controller on Direct (3 MB on Remote), plus about 25 MB a day for everything else. With it off, which is the default for new installs from version 0.7.12, only the 25 MB or so: the controller list is never read. On Direct, all of it stays on the local network.
 
 ## Why is Active users out of date?
 
@@ -78,7 +84,7 @@ Paxton sent an event type the integration doesn't know yet. See [[Event types]] 
 
 Yes. Give each user a Paxton account whose software permission has Events on a group containing only them, plus Read on Reports and on the doors, and Events on the doors they use. Paxton then shows that account only that person's door events, in the event log and on the live feed. The doors' lock state stays visible, without saying who. See [A login that sees only one person's activity in the README](https://github.com/urbozz/paxton10-ha#a-login-that-sees-only-one-persons-activity).
 
-From version 0.7.11, you can move an existing installation to that person's account with **Reconfigure**, without deleting the integration.
+From version 0.7.11, you can move an existing installation to that person's account with **Reconfigure**, without deleting the integration. Leave **Include controllers and entry panels** off for these logins: it saves about 80% of the traffic, which matters if each person's Home Assistant connects through Remote.
 
 ## Can I open doors from Home Assistant?
 
