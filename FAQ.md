@@ -40,6 +40,14 @@ The integration doesn't report a credential type. Paxton's events don't include 
 
 Yes, for `access_permitted` events. The `reader` attribute says `entry` or `exit`, depending on which reader the credential was used on. It's on the door's event entity and in `paxton10_event`. If Paxton's event doesn't say which reader, `reader` is empty. Exit button presses arrive separately, as `exit_request`.
 
+## How do I install Paxton10?
+
+Paxton10 is in the HACS default store. In Home Assistant, open **HACS**, search for **Paxton10**, click **Download**, and then restart Home Assistant. For a manual install, see [Install in the README](https://github.com/urbozz/paxton10-ha#install).
+
+## I added Paxton10 as a custom repository. Do I need to change anything?
+
+No. Now that Paxton10 is in the HACS default store, HACS removes it from **Custom repositories** by itself. Your installed version and its updates carry on as before.
+
 ## Why does the HACS update card show "icon not available"?
 
 HACS 2.0.5 takes every update icon from Home Assistant's online brand server, and Paxton10 isn't listed there. Since Home Assistant 2026.3, integrations ship their own icon instead, and Paxton10 does, so the icon shows correctly in **Settings > Devices & services**. Only the HACS update card shows the placeholder.
