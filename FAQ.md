@@ -1,5 +1,9 @@
 # FAQ
 
+## Does it work with Paxton Net2?
+
+No. Paxton10 and Net2 are separate Paxton access control systems, with different software, servers, and APIs. This integration only works with Paxton10.
+
 ## Why does each door event appear twice in the logbook?
 
 Each Paxton event produces two separate things in Home Assistant, and the logbook records both:
