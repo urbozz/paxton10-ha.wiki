@@ -42,19 +42,15 @@ Yes, for `access_permitted` events. The `reader` attribute says `entry` or `exit
 
 ## How do I install Paxton10?
 
-Paxton10 is in the HACS default store. In Home Assistant, open **HACS**, search for **Paxton10**, click **Download**, and then restart Home Assistant. For a manual install, see [Install in the README](https://github.com/urbozz/paxton10-ha#install).
+Paxton10 is in the Home Assistant Marketplace catalogue. In Home Assistant, go to **Settings > Marketplace**, search for **Paxton10**, and select **Install**. On Home Assistant 2026.10, which has no Marketplace, install it from HACS instead. For a manual install, see [Install in the README](https://github.com/urbozz/paxton10-ha#install).
 
-## I added Paxton10 as a custom repository. Do I need to change anything?
+## I installed Paxton10 with HACS. Do I need to change anything?
 
-No. Now that Paxton10 is in the HACS default store, HACS removes it from **Custom repositories** by itself. Your installed version and its updates carry on as before.
+No. When you update to Home Assistant 2026.11, the Marketplace takes over everything HACS installed, including Paxton10, and keeps updating it. It also removes HACS. That applies whether you added Paxton10 as a custom repository or from the HACS store.
 
-## Why does the HACS update card show "icon not available"?
+## When does a new release appear?
 
-HACS 2.0.5 takes every update icon from Home Assistant's online brand server, and Paxton10 isn't listed there. Since Home Assistant 2026.3, integrations ship their own icon instead, and Paxton10 does, so the icon shows correctly in **Settings > Devices & services**. Only the HACS update card shows the placeholder.
-
-## A new release doesn't appear in HACS
-
-HACS caches release lists. To refresh it, go to **HACS > Paxton10 > ⋮ > Update information**.
+The Marketplace checks the catalogue for new versions every 6 hours. A new Paxton10 release then appears under **Settings > Updates**, with its release notes.
 
 ## Door events stopped, but everything else works
 
