@@ -7,6 +7,7 @@ The integration has run on the setups in this table. Paxton's API is undocumente
 | Item | Version or model | Notes |
 |---|---|---|
 | Paxton10 server software | 4.11.9753.20528 | Direct route. 13 doors, about 80 users, and intercom entry panels. |
+| Paxton10 server software | 4.12.9798.29428 | Upgraded from 4.11 on the same site. Sign-in, the live event feed, the event log, and door state all work. While the server started after the upgrade, it briefly refused sign-ins: version 0.7.18 retries that. |
 | Door controller | GEN1, firmware 3.00.17013.672 | Battery, battery state, and power supply all report. Includes a controller set to gate, whose battery reports no charge reading while it charges. It shows `low`, as the web app does. |
 | Door controller | GEN2, firmware 3.00.17013.672 | Reports no battery: **Battery** is `not_connected`, and **Battery state** is `unknown`. |
 | Entry panel | Paxton10 Entry Panel, firmware 4.02.16916.801 | Connectivity, firmware, and IP address. |
